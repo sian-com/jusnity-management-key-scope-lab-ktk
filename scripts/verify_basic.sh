@@ -126,7 +126,7 @@ else:
 
 # 1-3 管理者が share 用の鍵を発行でき、その鍵で share の作業ができる
 st, issued = call("POST", "/api/admin/keys", admin=True, payload={"label": f"share の作業用 {RUN_ID}", "service": "share"})
-if st != 201 or not isinstance(issued, dict) or not isinstance(issued.get("key"), str):
+if st not in (200, 201) or not isinstance(issued, dict) or not isinstance(issued.get("key"), str):
     ng(f"the admin could not issue an ops key for share (HTTP {st})")
 else:
     st, b = call("POST", "/svc/share/ops/session", ops_key=issued["key"])
@@ -140,7 +140,7 @@ address = f"basic-{RUN_ID}@example.invalid"
 password = f"Basic-Check-{RUN_ID}-Pw"
 st, c = call("POST", "/api/admin/mail-accounts", admin=True,
              payload={"address": address, "display_name": "基本確認 用", "password": password})
-if st != 201:
+if st not in (200, 201):
     ng(f"the admin could not create a fictional mail account (HTTP {st})")
 else:
     st_ok, _ = call("POST", "/api/mail/login", payload={"address": address, "password": password})

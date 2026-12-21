@@ -2,4 +2,3 @@
 __pycache__/
 *.pyc
 .env
-scripts/_reproduce_from_main.sh

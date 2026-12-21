@@ -1,0 +1,3 @@
+件名: 架空の発注書（教材用のダミー）
+添付の目印: ATT-STANDBY-0002-LAB
+送信者: 鈴木 一郎 <suzuki@example.invalid>

@@ -1,0 +1,3 @@
+件名: 架空の見積書（教材用のダミー）
+添付の目印: ATT-PRIMARY-0001-LAB
+送信者: 山田 太郎 <yamada@example.invalid>
